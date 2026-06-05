@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <title>欢��来到我的个人网站</title>
+  <title>欢迎来到我的个人网站</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
@@ -60,13 +60,64 @@
       </li>
       <!-- 添加你的其他项目链接 -->
     </ul>
+    <h2>炒股小助手</h2>
+    <div id="stockHelper" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; padding: 2rem; color: white; text-align: center;">
+      <div id="currentDate" style="font-size: 1.2rem; margin-bottom: 1rem; opacity: 0.9;"></div>
+      <div id="stockTip" style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;"></div>
+      <div id="stockAdvice" style="font-size: 1rem; opacity: 0.9;"></div>
+    </div>
+
     <h2>联系方式</h2>
     <p>
       邮箱: <a href="mailto:your-email@example.com">your-email@example.com</a>
     </p>
+    <button id="myButton">点击我</button>
   </main>
   <footer>
     &copy; 2026 Tiaotiao1125. 保留所有权利。
   </footer>
+  <script>
+    // 找到按钮并注册点击事件
+    document.getElementById('myButton').addEventListener('click', function() {
+      alert('按钮被点击了！');
+    });
+
+    // 炒股小助手功能
+    function updateStockHelper() {
+      const now = new Date();
+      const weekDays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+      const weekDay = weekDays[now.getDay()];
+      const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${weekDay}`;
+
+      let tip = '';
+      let advice = '';
+
+      switch(now.getDay()) {
+        case 3: // 星期三
+          tip = '🔔 今日提醒：高位减仓';
+          advice = '根据策略，周三通常是高位减仓的好时机，请关注市场走势，谨慎操作。';
+          break;
+        case 5: // 星期五
+          tip = '📈 今日提醒：低位加仓';
+          advice = '根据策略，周五适合低位加仓，把握买入机会，注意风险控制。';
+          break;
+        case 0: // 星期日
+        case 6: // 星期六
+          tip = '🌴 周末休市';
+          advice = '股市周末休市，好好休息，准备下周的交易。';
+          break;
+        default:
+          tip = '📊 观望等待';
+          advice = '今日无特殊操作建议，请耐心等待最佳时机。';
+      }
+
+      document.getElementById('currentDate').textContent = dateStr;
+      document.getElementById('stockTip').textContent = tip;
+      document.getElementById('stockAdvice').textContent = advice;
+    }
+
+    // 页面加载时更新炒股小助手
+    updateStockHelper();
+  </script>
 </body>
 </html>
